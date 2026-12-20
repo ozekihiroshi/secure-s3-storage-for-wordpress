@@ -75,7 +75,12 @@ if [[ -z "${VERSION}" ]]; then
     exit 1
 fi
 
-ZIP_FILE="${BUILD_DIR}/${PLUGIN_SLUG}-${VERSION}.zip"
+OUTPUT_DIR="${ODBFS3_OUTPUT_DIR:-$BUILD_DIR}"
+ZIP_FILE="${OUTPUT_DIR}/${PLUGIN_SLUG}-${VERSION}.zip"
+if [[ -e "$ZIP_FILE" || -L "$ZIP_FILE" ]]; then
+    echo "Archive exists. Set ODBFS3_OUTPUT_DIR to a fresh directory." >&2
+    exit 1
+fi
 
 WORK_DIR="$(mktemp -d)"
 STAGE_DIR="${WORK_DIR}/stage/${PLUGIN_SLUG}"
@@ -127,8 +132,7 @@ echo "PHP syntax check passed."
 #
 echo "Preparing build directory..."
 
-rm -rf "${BUILD_DIR}/${PLUGIN_SLUG}"
-rm -f "${ZIP_FILE}"
+mkdir -p "$OUTPUT_DIR"
 
 mkdir -p \
     "${STAGE_DIR}" \
@@ -214,6 +218,18 @@ composer install \
     --no-interaction \
     --no-progress \
     --optimize-autoloader
+
+# Only the temporary Composer project sees the destructive SDK cleanup.
+# Run before PHP-Scoper rewrites the SDK's Composer callback namespace.
+(
+    cd "${STAGE_DIR}"
+    composer --no-plugins config --json extra.aws/aws-sdk-php '["S3"]'
+    composer --no-plugins config scripts.package-s3 'Aws\Script\Composer\Composer::removeUnusedServices'
+    composer --no-plugins run-script --no-dev package-s3
+    cp "${COMPOSER_FILE}" composer.json
+    cp "${COMPOSER_LOCK}" composer.lock
+    composer dump-autoload --no-plugins --no-scripts --no-dev --optimize
+)
 
 #
 # Prefix all bundled third-party namespaces so another plugin's Composer

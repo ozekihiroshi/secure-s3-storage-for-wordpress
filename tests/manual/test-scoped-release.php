@@ -18,6 +18,23 @@ if (! class_alias(ForeignAwsS3Client::class, 'Aws\\S3\\S3Client')) {
 
 require $argv[1];
 
+// The SDK protects these clients even when only S3 is requested.
+$awsRoot = dirname($argv[1]) . '/aws/aws-sdk-php/src/';
+$services = require $awsRoot . 'data/manifest.json.php';
+$retained = ['S3', 'Sts', 'Kms', 'SSO', 'SSOOIDC', 'Signin'];
+foreach ($services as $id => $service) {
+    $name = $service['namespace'];
+    $expected = in_array($name, $retained, true);
+    if (is_dir($awsRoot . $name) !== $expected || is_dir($awsRoot . 'data/' . $id) !== $expected) {
+        throw new RuntimeException("Unexpected SDK service or model: $id");
+    }
+}
+foreach ($retained as $name) {
+    if (!class_exists("SecureS3StorageForWordpressVendor\\Aws\\{$name}\\{$name}Client")) {
+        throw new RuntimeException("Missing scoped client: $name");
+    }
+}
+
 // WordPress owns this type. A scoped constructor would reject the real $wpdb.
 $jobStoreConstructor = new ReflectionMethod(
     'SecureS3StorageForWordpress\\WordPress\\WordPressJobStore',
