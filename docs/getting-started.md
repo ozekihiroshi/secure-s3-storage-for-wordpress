@@ -4,7 +4,9 @@
 
 The goal is to save your WordPress database to S3 once and check the result. Images and other uploaded media are backed up separately afterwards. Resilience is not required.
 
-Version 0.4.3, available on WordPress.org, uses your WordPress user profile's Language setting for the settings page and setup-guide button. With "Site Default", it follows the site language. If you still use 0.4.2, its introduction is bilingual; the backup steps are the same.
+[Version 0.4.4](https://wordpress.org/plugins/ozeki-database-backup-for-s3/) ships a smaller AWS SDK. Update from **Plugins → Installed Plugins**. After updating, check that the plugin is active and compare the S3 destination, backup schedule and backup history with your previous settings. No backup conversion is required.
+
+Since version 0.4.3, the settings page and setup guide follow the Language setting in your WordPress profile. With Site Default, they use the site language.
 
 Follow **hosting check → S3 bucket → IAM permissions → WordPress settings → connection test → first backup**.
 

@@ -10,16 +10,14 @@ and their evidence. Storage verification is not a promise of complete site recov
 
 ## Versions and installation
 
-**0.4.3 is published on WordPress.org.** The verified 0.4.3 rc.1 package was published unchanged, adding language-aware settings and guide links. The public ZIP's 3,896 files match the validated candidate. See the [publication record](docs/release-0.4.3-publication.md), [package validation](docs/release-0.4.3-rc1.md) and [localization review](docs/localization-review-2026-11-12.md).
+**[Version 0.4.4](https://github.com/ozekihiroshi/secure-s3-storage-for-wordpress/releases/tag/v0.4.4)** reduces the size of the AWS SDK by excluding unused services. Your settings, history and backup formats stay the same. See the [publication record](docs/release-0.4.4-publication.md) and [upgrade checks](docs/release-0.4.4-verification.md).
 
 Install from [WordPress.org](https://wordpress.org/plugins/ozeki-database-backup-for-s3/)
 or a packaged [GitHub release](https://github.com/ozekihiroshi/secure-s3-storage-for-wordpress/releases).
 Packages include runtime dependencies; a source checkout requires Composer.
 The repository's historical name is `secure-s3-storage-for-wordpress`.
 
-**0.4.3 is available on [WordPress.org](https://wordpress.org/plugins/ozeki-database-backup-for-s3/)
-and [GitHub Releases](https://github.com/ozekihiroshi/secure-s3-storage-for-wordpress/releases/tag/v0.4.3-rc.1)**.
-The original candidate tag and ZIP are preserved, as are older releases. Version 0.4.2 introduced first-time S3/IAM setup guidance; version 0.4.1 introduced retention safeguards and clarified product documentation.
+Version 0.4.2 introduced first-time S3/IAM setup guidance; version 0.4.1 introduced retention safeguards and clarified product documentation.
 Version 0.4.0 includes PR #2's Recovery Set operator features, while 0.3.0
 introduced the internal Recovery Set foundation.
 
